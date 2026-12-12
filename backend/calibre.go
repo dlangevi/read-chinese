@@ -33,6 +33,41 @@ type CalibreBook struct {
 	Exists  bool     `json:"exists"`
 }
 
+func extractJSON(input string) string {
+	// Find the starting position of a JSON array
+	startIdx := strings.Index(input, "[")
+	if startIdx == -1 {
+		return "" // No opening bracket found
+	}
+
+	// Track nested brackets
+	depth := 1
+	for i := startIdx + 1; i < len(input); i++ {
+		switch input[i] {
+		case '[':
+			depth++
+		case ']':
+			depth--
+			if depth == 0 {
+				// We found the matching closing bracket
+				return input[startIdx : i+1]
+			}
+		case '"':
+			// Skip string content to avoid counting brackets inside strings
+			i++
+			for i < len(input) && input[i] != '"' {
+				// Handle escaped quotes
+				if input[i] == '\\' && i+1 < len(input) {
+					i++
+				}
+				i++
+			}
+		}
+	}
+
+	return "" // No matching closing bracket found
+}
+
 func (c *Calibre) GetCalibreBooks() ([]CalibreBook, error) {
 	books := []CalibreBook{}
 	// TODO have user specify calibre dictionary (optional)
@@ -47,8 +82,21 @@ func (c *Calibre) GetCalibreBooks() ([]CalibreBook, error) {
 	if err != nil {
 		return books, fmt.Errorf("%v, %v", err, stderr.String())
 	}
-	err = json.Unmarshal(stdout.Bytes(), &books)
+
+	// Get the command output
+	output := stdout.String()
+
+	match := extractJSON(output)
+
+	if match == "" {
+		return books, fmt.Errorf("%v", "No valid JSON found in the output\n")
+	}
+
+	// Parse the JSON to verify it's valid
+	err = json.Unmarshal([]byte(match), &books)
 	if err != nil {
+		log.Println("get books Error")
+		log.Println(err)
 		return books, err
 	}
 
