@@ -9,7 +9,7 @@ export function AddWords(arg1:Array<backend.WordEntry>):Promise<void>;
 
 export function DeleteWord(arg1:string):Promise<void>;
 
-export function GetOccurances(arg1:Array<string>):Promise<{[key: string]: number}>;
+export function GetOccurances(arg1:Array<string>):Promise<Record<string, number>>;
 
 export function GetStatsInfo():Promise<Array<backend.TimeQuery>>;
 

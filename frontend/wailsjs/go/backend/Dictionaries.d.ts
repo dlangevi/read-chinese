@@ -14,7 +14,7 @@ export function GetDefinitions(arg1:Array<string>):Promise<backend.WordDefinitio
 
 export function GetDefinitionsForWord(arg1:string,arg2:string):Promise<Array<backend.DictionaryDefinition>>;
 
-export function GetDictionaryInfo():Promise<{[key: string]: backend.DictionaryInfo}>;
+export function GetDictionaryInfo():Promise<Record<string, backend.DictionaryInfo>>;
 
 export function GetPossibleWords(arg1:string):Promise<Array<string>>;
 

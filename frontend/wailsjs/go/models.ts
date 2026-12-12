@@ -33,7 +33,7 @@ export namespace backend {
 	export class AnkiConfig {
 	    ActiveDeck: string;
 	    ActiveModel: string;
-	    ModelMappings: {[key: string]: FieldsMapping};
+	    ModelMappings: Record<string, FieldsMapping>;
 	    AddProgramTag: boolean;
 	    AddBookTag: boolean;
 	    AllowDuplicates: boolean;
@@ -56,7 +56,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -116,7 +116,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -159,6 +159,7 @@ export namespace backend {
 	    filepath: string;
 	    bookId: number;
 	    favorite: boolean;
+	    SegmentedFile: sql.NullString;
 	    hasRead: boolean;
 	    totalWords: number;
 	    uniqueWords: number;
@@ -178,6 +179,7 @@ export namespace backend {
 	        this.filepath = source["filepath"];
 	        this.bookId = source["bookId"];
 	        this.favorite = source["favorite"];
+	        this.SegmentedFile = this.convertValues(source["SegmentedFile"], sql.NullString);
 	        this.hasRead = source["hasRead"];
 	        this.totalWords = source["totalWords"];
 	        this.uniqueWords = source["uniqueWords"];
@@ -190,7 +192,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -296,7 +298,7 @@ export namespace backend {
 	    }
 	}
 	export class DictionaryConfig {
-	    Dicts: {[key: string]: Dict};
+	    Dicts: Record<string, Dict>;
 	    PrimaryDict: string;
 	    ShowDefinitions: boolean;
 	    ShowPinyin: boolean;
@@ -319,7 +321,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -411,7 +413,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -503,7 +505,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -536,7 +538,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -550,7 +552,18 @@ export namespace backend {
 		    return a;
 		}
 	}
+	export class Segmentation {
 	
+	
+	    static createFrom(source: any = {}) {
+	        return new Segmentation(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	
+	    }
+	}
 	export class Sentence {
 	    sentence: string;
 	    source?: string;
@@ -592,7 +605,7 @@ export namespace backend {
 	    SampleRateHertz: string;
 	    VoiceType: string;
 	    Status: string;
-	    ExtendedPropertyMap?: {[key: string]: string};
+	    ExtendedPropertyMap?: Record<string, string>;
 	    RolePlayList?: string[];
 	    WordsPerMinute: string;
 	
@@ -656,7 +669,7 @@ export namespace backend {
 	    }
 	}
 	export class WordListsConfig {
-	    WordLists: {[key: string]: string};
+	    WordLists: Record<string, string>;
 	    PrimaryWordList: string;
 	
 	    static createFrom(source: any = {}) {
@@ -699,7 +712,7 @@ export namespace backend {
 		    if (!a) {
 		        return a;
 		    }
-		    if (a.slice) {
+		    if (a.slice && a.map) {
 		        return (a as any[]).map(elem => this.convertValues(elem, classs));
 		    } else if ("object" === typeof a) {
 		        if (asMap) {
@@ -714,7 +727,20 @@ export namespace backend {
 		}
 	}
 	
+	export class WordEntry {
+	    Word: string;
+	    Interval: number;
 	
+	    static createFrom(source: any = {}) {
+	        return new WordEntry(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.Word = source["Word"];
+	        this.Interval = source["Interval"];
+	    }
+	}
 	export class WordGridRow {
 	    Word: string;
 	    Interval: number;
@@ -762,6 +788,42 @@ export namespace backend {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.words = source["words"];
 	        this.characters = source["characters"];
+	    }
+	}
+
+}
+
+export namespace sql {
+	
+	export class NullString {
+	    String: string;
+	    Valid: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new NullString(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.String = source["String"];
+	        this.Valid = source["Valid"];
+	    }
+	}
+
+}
+
+export namespace time {
+	
+	export class Time {
+	
+	
+	    static createFrom(source: any = {}) {
+	        return new Time(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	
 	    }
 	}
 

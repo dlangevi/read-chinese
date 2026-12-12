@@ -16,7 +16,7 @@ export function FixBookPaths():Promise<Array<backend.Book>>;
 
 export function GetBook(arg1:number):Promise<backend.Book>;
 
-export function GetBookFrequencies(arg1:number):Promise<{[key: string]: number}>;
+export function GetBookFrequencies(arg1:number):Promise<Record<string, number>>;
 
 export function GetBookGraph(arg1:number):Promise<Array<backend.BookKnownQuery>>;
 
@@ -24,7 +24,7 @@ export function GetBooks(arg1:Array<number>):Promise<Array<backend.Book>>;
 
 export function GetDetailedBooks():Promise<Array<backend.Book>>;
 
-export function GetFavoriteFrequencies():Promise<{[key: string]: number}>;
+export function GetFavoriteFrequencies():Promise<Record<string, number>>;
 
 export function HealthCheck():Promise<void>;
 

@@ -12,7 +12,7 @@ export function ExportUnknownWordRow():Promise<backend.UnknownWordRow>;
 
 export function ExportWordListInfo():Promise<backend.WordListInfo>;
 
-export function GetFrequencyList(arg1:string):Promise<{[key: string]: number}>;
+export function GetFrequencyList(arg1:string):Promise<Record<string, number>>;
 
 export function GetLists():Promise<Array<string>>;
 
@@ -20,7 +20,7 @@ export function GetPrimaryList():Promise<string>;
 
 export function GetRows(arg1:number,arg2:number):Promise<Array<backend.UnknownWordRow>>;
 
-export function GetWordListsInfo():Promise<{[key: string]: backend.WordListInfo}>;
+export function GetWordListsInfo():Promise<Record<string, backend.WordListInfo>>;
 
 export function RowCount():Promise<number>;
 
