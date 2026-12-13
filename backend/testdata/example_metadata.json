@@ -51,6 +51,7 @@
     "GenerateSentenceAudio": false,
     "AzureApiKey": "",
     "AzureImageApiKey": "",
+    "PixabayApiKey": "",
     "VoiceList": []
   },
   "Dictionaries": {

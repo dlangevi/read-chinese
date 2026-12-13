@@ -85,6 +85,7 @@ type (
 		GenerateSentenceAudio bool    `json:"GenerateSentenceAudio"`
 		AzureApiKey           string  `json:"AzureApiKey"`
 		AzureImageApiKey      string  `json:"AzureImageApiKey"`
+		PixabayApiKey         string  `json:"PixabayApiKey"`
 		VoiceList             []Voice `json:"VoiceList"`
 	}
 
@@ -164,6 +165,7 @@ func defaultConfig(path string) *UserSettings {
 			GenerateSentenceAudio: false,
 			AzureApiKey:           "",
 			AzureImageApiKey:      "",
+			PixabayApiKey:         "",
 			VoiceList: []Voice{
 				{
 					Locale:   "zh-CN",

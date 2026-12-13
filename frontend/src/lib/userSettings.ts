@@ -45,6 +45,7 @@ export type UserSetting<T> = {
   type?: SettingsWidgets;
   write: (arg: T) => Promise<void>;
   dataSource?: () => Promise<string[]>;
+  maxLength?: number;
 };
 
 function settingsObject<Type>(
@@ -53,6 +54,7 @@ function settingsObject<Type>(
   tooltip:string|undefined,
   widgetType:SettingsWidgets,
   setter:SettingsSetter<Type>,
+  maxLength?:number,
 ):UserSetting<Type> {
   const option:UserSetting<Type> = {
     name,
@@ -62,6 +64,7 @@ function settingsObject<Type>(
     write: async function write(newValue: Type) {
       await setter(name, newValue);
     },
+    maxLength,
   };
   return option;
 }
@@ -103,6 +106,7 @@ function textBox(
   name:string,
   label:string,
   tooltip?:string,
+  maxLength?:number,
 ) {
   return settingsObject(
     name,
@@ -110,6 +114,7 @@ function textBox(
     tooltip,
     SettingsTextbox,
     SetUserSetting,
+    maxLength,
   );
 }
 
@@ -238,11 +243,19 @@ export const ComponentTable : UserConfigDisplay = {
       'AzureApiKey',
       'Azure Audio Api Key',
       'Setup an free azure tts account and put your key here',
+      32,
     ),
     AzureImageApiKey: textBox(
       'AzureImageApiKey',
       'Azure Image Api Key',
       'Setup an free azure bing search and put your key here',
+      32,
+    ),
+    PixabayApiKey: textBox(
+      'PixabayApiKey',
+      'Pixabay Api Key',
+      'Used for vocab flashcard images. Get a free key at pixabay.com/api/docs/',
+      34,
     ),
     VoiceList: {
       name: 'VoiceList',

@@ -97,6 +97,7 @@ export namespace backend {
 	    GenerateSentenceAudio: boolean;
 	    AzureApiKey: string;
 	    AzureImageApiKey: string;
+	    PixabayApiKey: string;
 	    VoiceList: Voice[];
 	
 	    static createFrom(source: any = {}) {
@@ -109,6 +110,7 @@ export namespace backend {
 	        this.GenerateSentenceAudio = source["GenerateSentenceAudio"];
 	        this.AzureApiKey = source["AzureApiKey"];
 	        this.AzureImageApiKey = source["AzureImageApiKey"];
+	        this.PixabayApiKey = source["PixabayApiKey"];
 	        this.VoiceList = this.convertValues(source["VoiceList"], Voice);
 	    }
 	

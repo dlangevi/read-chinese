@@ -91,10 +91,10 @@ func NewBackend(
 
 	backend.UserSettings = userSettings
 	backend.KnownWords = NewKnownWords(db, backend)
-	backend.ImageClient = NewImageClient(userSettings)
 	backend.TextToSpeech = NewTextToSpeach(userSettings)
 	backend.AiGenerator = NewAiGenerator(userSettings)
 	backend.Dictionaries = NewDictionaries(backend)
+	backend.ImageClient = NewImageClient(userSettings, backend.Dictionaries)
 	backend.AnkiInterface = NewAnkiInterface(backend)
 
 	err = UnloadJiebaDicts()

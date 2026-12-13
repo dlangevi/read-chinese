@@ -8,7 +8,7 @@
       :type="type"
       class="input w-1/2"
       :placeholder="setting.label"
-      :maxlength="32"
+      :maxlength="setting.maxLength"
       :readonly="readonly"
     >
     <button

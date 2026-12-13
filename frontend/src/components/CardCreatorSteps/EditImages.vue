@@ -17,6 +17,14 @@
       >
         Search
       </button>
+      <a
+        href="https://pixabay.com/"
+        target="_blank"
+        rel="noopener"
+        class="flex items-center gap-2 text-xs text-base-content/70 hover:text-base-content"
+      >
+        Images from Pixabay
+      </a>
     </div>
     <div class="flex">
       <!-- rows -->

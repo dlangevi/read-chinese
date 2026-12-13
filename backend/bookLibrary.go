@@ -190,6 +190,10 @@ func (b *bookLibrary) RecalculateBooks() error {
 	}
 
 	b.backend.KnownWords.SyncFrequency()
+	// The generator's in-memory sentence cache is otherwise only populated
+	// at startup, so without this a resegment wouldn't take effect until
+	// the app was restarted.
+	b.backend.Generator.GenerateSentenceTable()
 	b.emitBooks()
 	return nil
 }
