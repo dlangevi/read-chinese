@@ -9,6 +9,10 @@ Anki flashcards from books. Backend does segmentation, dictionary lookups, known
 tracking, image/TTS lookups (Azure), and Anki integration; frontend is the UI for
 browsing a book library and walking through the flashcard-creation workflow.
 
+## Dev Practices
+
+This is a codebase I know well. Lets keep changes focused, and require approval before commiting
+
 ## Dev environment
 
 `flake.nix` provides the whole toolchain: `go`, `wails`, `nodejs_20`/`yarn` (pinned

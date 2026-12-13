@@ -48,6 +48,8 @@ func (h *FileLoader) ServeHTTP(res http.ResponseWriter, req *http.Request) {
 }
 
 func main() {
+	backend.FixScreenResolution()
+
 	logFile := flag.String("log", "", "log file")
 	testUser := flag.String(
 		"user", "",

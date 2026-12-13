@@ -1,5 +1,8 @@
 node_modules
 
+# direnv / nix flake devShell cache
+.direnv
+
 # Output directories
 /dist
 /release
