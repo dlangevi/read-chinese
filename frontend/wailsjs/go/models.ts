@@ -96,7 +96,6 @@ export namespace backend {
 	    GenerateTermAudio: boolean;
 	    GenerateSentenceAudio: boolean;
 	    AzureApiKey: string;
-	    AzureImageApiKey: string;
 	    PixabayApiKey: string;
 	    VoiceList: Voice[];
 	
@@ -109,7 +108,6 @@ export namespace backend {
 	        this.GenerateTermAudio = source["GenerateTermAudio"];
 	        this.GenerateSentenceAudio = source["GenerateSentenceAudio"];
 	        this.AzureApiKey = source["AzureApiKey"];
-	        this.AzureImageApiKey = source["AzureImageApiKey"];
 	        this.PixabayApiKey = source["PixabayApiKey"];
 	        this.VoiceList = this.convertValues(source["VoiceList"], Voice);
 	    }
@@ -267,22 +265,6 @@ export namespace backend {
 	        this.AutoAdvanceChinese = source["AutoAdvanceChinese"];
 	        this.AutoAdvanceImage = source["AutoAdvanceImage"];
 	        this.AutoAdvanceCard = source["AutoAdvanceCard"];
-	    }
-	}
-	export class CoverImage {
-	    url?: string;
-	    imageWidth: number;
-	    imageHeight: number;
-	
-	    static createFrom(source: any = {}) {
-	        return new CoverImage(source);
-	    }
-	
-	    constructor(source: any = {}) {
-	        if ('string' === typeof source) source = JSON.parse(source);
-	        this.url = source["url"];
-	        this.imageWidth = source["imageWidth"];
-	        this.imageHeight = source["imageHeight"];
 	    }
 	}
 	export class Dict {

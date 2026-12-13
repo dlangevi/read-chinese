@@ -84,7 +84,6 @@ type (
 		GenerateTermAudio     bool    `json:"GenerateTermAudio"`
 		GenerateSentenceAudio bool    `json:"GenerateSentenceAudio"`
 		AzureApiKey           string  `json:"AzureApiKey"`
-		AzureImageApiKey      string  `json:"AzureImageApiKey"`
 		PixabayApiKey         string  `json:"PixabayApiKey"`
 		VoiceList             []Voice `json:"VoiceList"`
 	}
@@ -164,7 +163,6 @@ func defaultConfig(path string) *UserSettings {
 			GenerateTermAudio:     false,
 			GenerateSentenceAudio: false,
 			AzureApiKey:           "",
-			AzureImageApiKey:      "",
 			PixabayApiKey:         "",
 			VoiceList: []Voice{
 				{

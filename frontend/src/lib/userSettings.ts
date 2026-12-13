@@ -245,12 +245,6 @@ export const ComponentTable : UserConfigDisplay = {
       'Setup an free azure tts account and put your key here',
       32,
     ),
-    AzureImageApiKey: textBox(
-      'AzureImageApiKey',
-      'Azure Image Api Key',
-      'Setup an free azure bing search and put your key here',
-      32,
-    ),
     PixabayApiKey: textBox(
       'PixabayApiKey',
       'Pixabay Api Key',
