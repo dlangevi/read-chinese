@@ -57,6 +57,50 @@ Wails bindings in `frontend/wailsjs/` (`go/backend/*.d.ts`, `runtime/*`) are
 generated from the Go `Bind` list in `main.go` — regenerate via `wails dev` or
 `wails build`, don't hand-edit them.
 
+## Release process
+
+`flake.nix` exposes `packages.linux`/`packages.windows` (`packages.default` =
+`linux`). Each builds via the real `wails build` pipeline (not a bare `go
+build`), so the NSIS installer/resources come out the same as a native
+build; `windows` cross-compiles through nixpkgs' `pkgsCross.mingwW64` and
+statically links the C++ runtime `gojieba` needs so the `.exe` has no mingw
+DLL dependency on the target machine.
+
+```sh
+nix build .#windows -o result-windows   # -> read-chinese.exe, read-chinese-amd64-installer.exe
+nix build .#linux   -o result-linux
+```
+
+Versioning is two independent, unsynced numbers — don't try to reconcile them:
+- `flake.nix`'s `version` local is cosmetic (embedded in the Nix store path only).
+- The git tag (`vX.Y.Z`, see `git tag -l`) is what matters — it drives the
+  GitHub release and is the one users/changelogs reference. Bump the patch
+  number from the latest existing tag unless the user says otherwise.
+
+To cut a release once the target commit is pushed to `main`:
+
+```sh
+nix build .#windows -o result-windows
+gh release create vX.Y.Z \
+  result-windows/read-chinese.exe \
+  result-windows/read-chinese-amd64-installer.exe \
+  --title vX.Y.Z \
+  --prerelease \
+  --notes-file <path-to-drafted-notes.md>
+```
+
+All releases so far are marked `--prerelease` (see `gh release list`) —
+keep doing that unless told the project has reached a stable 1.0 line.
+Only the two Windows artifacts above are published; a Linux build is not
+currently part of the release (there's no established distribution channel
+for it).
+
+Release notes: summarize user-facing changes since the previous tag
+(`git log <prev-tag>..HEAD --oneline`, then read the full commits that look
+user-facing) in plain language — skip pure refactors/internal/doc commits.
+If a change needs new user setup (e.g. an API key), give the one-line steps
+to get it, not just a mention that it's required.
+
 ## Backend architecture (`backend/`)
 
 Everything is wired together in `backend.Backend` (`backend/database.go`), built
